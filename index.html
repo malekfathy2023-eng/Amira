@@ -185,9 +185,14 @@ function animate(time) {
     const b = Math.round(60 + (p.b - 60) * ease);
 
     ctx.beginPath();
-    ctx.arc(x, y, p.size, 0, Math.PI * 2);
-    ctx.fillStyle = `rgb(${r},${g},${b})`;
-    ctx.fill();
+    let r=70+(p.r-70)*bloom;
+let g=220+(p.g-220)*bloom;
+let b=70+(p.b-70)*bloom;
+const mx=Math.max(r,g,b);
+const boost=1.9;
+r=Math.min(255,Math.max(0,mx+(r-mx)*boost)*1.35);
+g=Math.min(255,Math.max(0,mx+(g-mx)*boost)*1.35);
+b=Math.min(255,Math.max(0,mx+(b-mx)*boost)*1.35);
   });
 
   requestAnimationFrame(animate);
