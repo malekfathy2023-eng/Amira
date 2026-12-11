@@ -180,15 +180,14 @@ function animate(time) {
     const y = p.y + (p.ty - p.y) * ease + swayY;
 
     // في الأول النقط خضرا زي الفيديو، وبعدين تاخد لون الورد الحقيقي
-    let r=70+(p.r-70)*ease;
-let g=220+(p.g-220)*ease;
-let b=60+(p.b-60)*ease;
-const mx=Math.max(r,g,b,1);
-const scale=Math.min(2.2,255/mx);
-r=Math.min(255,r*scale);
-g=Math.min(255,g*scale);
-b=Math.min(255,b*scale);
-ctx.fillStyle=`rgb(${r|0},${g|0},${b|0})`;
+    let col;
+if(p.r>150&&p.g>150&&p.b>150)col='255,255,255';
+else if(p.r>p.g&&p.r>p.b)col='255,45,150';
+else if(p.g>p.r&&p.g>p.b)col='40,255,110';
+else col='255,120,190';
+ctx.fillStyle=`rgba(${col},${0.35+0.65*ease})`;
+ctx.shadowColor=`rgb(${col})`;
+ctx.shadowBlur=18;
 ctx.fillText(p.ch,p.x,p.y);
   });
 
